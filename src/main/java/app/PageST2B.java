@@ -1,91 +1,121 @@
 package app;
 
-import java.util.ArrayList;
-
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * Example Index HTML class using Javalin
- * <p>
- * Generate a static HTML page using Javalin
- * by writing the raw HTML into a Java String object
- *
- * @author Timothy Wiley, 2023. email: timothy.wiley@rmit.edu.au
- * @author Santha Sumanasekara, 2021. email: santha.sumanasekara@rmit.edu.au
- */
 public class PageST2B implements Handler {
 
-    // URL of this page relative to http://localhost:7001/
-    public static final String URL = "/page2B.html";
+    public static final String URL = "/page2b.html";
+    private JDBCConnection jdbcConnection;
+
+    public PageST2B() {
+        this.jdbcConnection = new JDBCConnection();
+    }
 
     @Override
     public void handle(Context context) throws Exception {
-        // Create a simple HTML webpage in a String
         String html = "<html>";
 
-        // Add some Head information
-        html = html + "<head>" + 
-               "<title>Subtask 2.2</title>";
+        html += "<head>" +
+                "<title>Global Data Explorer</title>" +
+                "<link rel='stylesheet' type='text/css' href='ST2B.css' />" +
+                "</head>";
 
-        // Add some CSS (external file)
-        html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
-        html = html + "</head>";
+        html += "<body>";
 
-        // Add the body
-        html = html + "<body>";
-
-        // Add the topnav
-        // This uses a Java v15+ Text Block
-        html = html + """
+        html += """
             <div class='topnav'>
-                <a href='/'>Homepage</a>
-                <a href='mission.html'>Our Mission</a>
-                <a href='page2A.html'>Sub Task 2.A</a>
-                <a href='page2B.html'>Sub Task 2.B</a>
-                <a href='page3A.html'>Sub Task 3.A</a>
-                <a href='page3B.html'>Sub Task 3.B</a>
+            <a href='/'>Homepage</a>
+            <a href='mission.html'>Climate Action Hub</a>
+            <a href='page2A.html'>Global Data Explorer</a>
+            <a href='page2B.html'>Temperature Variations Explorer</a>
+            <a href='page3A.html'>Sub Task 3.A</a>
+            <a href='page3B.html'>Sub Task 3.B</a>
             </div>
         """;
 
-        // Add header content block
-        html = html + """
+        html += """
             <div class='header'>
-                <h1>Subtask 2.B</h1>
+                <h1>Global Data Explorer</h1>
             </div>
         """;
 
-        // Add Div for page Content
-        html = html + "<div class='content'>";
+        html += "<div class='content'>";
+        html += "<h2>Data Selection</h2>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Subtask 2.B page content</p>
-            """;
-
-        // Close Content div
-        html = html + "</div>";
-
-        // Footer
-        html = html + """
-            <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr23)</p>
+        html += """
+            <div id='temperature-data'>
+                <h3>Temperature Data</h3>
+                <form action='/temperature-data' method='GET'>
+                    <label for='temperature-year'>Select Year:</label>
+                    <input type='text' id='temperature-year' name='temperature-year' placeholder='YYYY'>
+                    <br><br>
+                    <label for='temperature-view'>View:</label>
+                    <select id='temperature-view' name='temperature-view' onchange='toggleView()'>
+                        <option value='city'>City</option>
+                        <option value='state'>State</option>
+                    </select>
+                    <br><br>
+                    <div id='state-view' style='display: none;'>
+                        <label for='temperature-state'>Select State:</label>
+                        <select id='temperature-state' name='temperature-state'>
+                            <!-- Add your state options here -->
+                            <option value='state1'>State 1</option>
+                            <option value='state2'>State 2</option>
+                            <option value='state3'>State 3</option>
+                        </select>
+                    </div>
+                    <div id='city-view' style='display: none;'>
+                        <label for='temperature-city'>Select City:</label>
+                        <select id='temperature-city' name='temperature-city'>
+                            <!-- Fetch cities from database and populate options -->
+                            <!-- Example code for populating options -->
+                            <!-- <% List<String> cities = jdbcConnection.getCities(); %>
+                            <% for (String city : cities) { %>
+                                <option value='<%= city %>'><%= city %></option>
+                            <% } %> -->
+                        </select>
+                    </div>
+                    <br>
+                    <button type='submit'>Get Temperature Data</button>
+                </form>
+                <br><br>
+                <div id='temperature-data-container'></div>
             </div>
+            <br><br>
         """;
 
-        // Finish the HTML webpage
-        html = html + "</body>" + "</html>";
-        
+        html += """
+            <script>
+                function toggleView() {
+                    var viewSelect = document.getElementById('temperature-view');
+                    var stateView = document.getElementById('state-view');
+                    var cityView = document.getElementById('city-view');
+                    
+                    if (viewSelect.value === 'state') {
+                        stateView.style.display = 'block';
+                        cityView.style.display = 'none';
+                    } else {
+                        stateView.style.display = 'none';
+                        cityView.style.display = 'block';
+                    }
+                }
+            </script>
+        """;
 
-        // DO NOT MODIFY THIS
-        // Makes Javalin render the webpage
+        html += "</div>"; // Close content div
+
+        html += "<div class='footer'>";
+        html += "<p>Global Data Explorer - Climate Action Hub</p>";
+        html += "</div>";
+
+        html += "</body>";
+        html += "</html>";
+
         context.html(html);
     }
-
 }
