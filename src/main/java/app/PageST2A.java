@@ -1,5 +1,4 @@
 package app;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -24,6 +23,7 @@ public class PageST2A implements Handler {
 
     @Override
     public void handle(Context context) throws Exception {
+        System.out.println("Hello");
         String html = "<html>";
 
         html += "<head>" +
@@ -55,143 +55,114 @@ public class PageST2A implements Handler {
 
         html += """
             <div id='temperature-data'>
-                <h3>Temperature Data</h3>
-                <form action='/temperature-data' method='post'>
-                    <label for='temperature-year'>Select Year:</label>
-                    <input type='text' id='temperature-year' name='temperature-year' placeholder='YYYY'>
-                    <br><br>
-                    <label for='temperature-view'>Select View:</label>
-                    <select id='temperature-view' name='temperature-view'>
-                        <option value='country'>Country</option>
-                        <option value='world'>World</option>
-                    </select>
-                    <br><br>
-                    <button type='submit'>Get Data</button>
-                </form>
+            <h3>Temperature Data</h3>
+            <form action='/pageST2A.html' method='post'>
+                <label for='temperature-year'>Select Year:</label>
+                <input type='text' id='temperature-year' name='temperature-year' placeholder='YYYY'>
                 <br><br>
-                <div id='temperature-data-container'>
-                    <!-- Display the retrieved temperature data here -->
-                    {TEMPERATURE_DATA}
-                </div>
-            </div>
+                <label for='temperature-view'>Select View:</label>
+                <input type='radio' id='temperature-view-country' name='temperature-view' value='country' checked>
+                <label for='temperature-view-country'>Country</label>
+                <input type='radio' id='temperature-view-world' name='temperature-view' value='world'>
+                <label for='temperature-view-world'>World</label>
+                <br><br>
+                <label for='selected-country'>Select Country:</label>
+                <input type='text' id='selected-country' name='selected-country' placeholder='Country'>
+                <br><br>
+                <button type='submit'>Get Data</button>
+            </form>
             <br><br>
+            <div id='temperature-data-container'>
+                
+            </div>
+        </div>
+        <br><br>
+    """;
+
+    html += """
+        <div id='population-data'>
+            <h3>Population Data</h3>
+            <form action='/pageST2A.html' method='post'>
+                <label for='population-year'>Select Year:</label>
+                <input type='text' id='population-year' name='population-year' placeholder='YYYY'>
+                <br><br>
+                <label for='selected-country-population'>Select Country:</label>
+                <select id='selected-country-population' name='selected-country-population'>
+                    <!-- Populate dropdown options with countries from the database -->
+                    {COUNTRY_OPTIONS}
+                </select>
+                <br><br>
+                <button type='submit'>Get Data</button>
+            </form>
+            <br><br>
+            <div id='population-data-container'>
+                <!-- Display the retrieved population data here -->
+                {POPULATION_DATA}
+            </div>
+        </div>
+        <br><br>
         """;
 
-        html += """
-            <div id='population-data'>
-                <h3>Population Data</h3>
-                <form action='/population-data' method='post'>
-                    <label for='population-year'>Select Year:</label>
-                    <input type='text' id='population-year' name='population-year' placeholder='YYYY'>
-                    <br><br>
-                    <label for='population-country-select'>Select Country:</label>
-                    <select id='population-country-select' name='population-country'>
-                        <!-- Generate country options dynamically -->
-                        {COUNTRY_OPTIONS}
-                    </select>
-                    <br><br>
-                    <button type='submit'>Get Data</button>
-                </form>
-                <br><br>
-                <div id='population-data-container'></div>
-            </div>
-            <br><br>
-        """;
+    // Handle form submission
+    if (context.method().equalsIgnoreCase("POST")) {
+        String temperatureYear = context.formParam("temperature-year");
+        String temperatureView = context.formParam("temperature-view");
+        String selectedCountry = context.formParam("selected-country");
 
-        html += "</div>"; // Close content div
-        html += "</body>";
-        html += "</html>";
+        if (temperatureYear != null && !temperatureYear.isEmpty()) {
+            int selectedYear = Integer.parseInt(temperatureYear);
+            List<TemperatureData> temperatureDataList = jdbcConnection.getTemperatureData(selectedYear, temperatureView, selectedCountry);
 
-        String countryOptions = generateCountryOptions();
-        html = html.replace("{COUNTRY_OPTIONS}", countryOptions);
-
-        // Handle form submission to retrieve temperature data
-        if (context.formParamMap().containsKey("temperature-year")) {
-            String selectedYearStr = context.formParam("temperature-year");
-            int selectedYear = Integer.parseInt(selectedYearStr);
-            String selectedView = context.formParam("temperature-view");
-
-            List<TemperatureData> temperatureDataList;
-            if (selectedView.equals("country")) {
-                temperatureDataList = getTemperatureData(selectedYear, true);
-            } else {
-                temperatureDataList = getTemperatureData(selectedYear, false);
+            // Generate HTML for temperature data
+            StringBuilder temperatureDataHtml = new StringBuilder();
+            for (TemperatureData temperatureData : temperatureDataList) {
+                temperatureDataHtml.append("<p>").append(temperatureData.toString()).append("</p>");
             }
 
-            StringBuilder temperatureDataHTML = new StringBuilder();
-            if (!temperatureDataList.isEmpty()) {
-                temperatureDataHTML.append("<table>");
-                temperatureDataHTML.append("<tr><th>Year</th><th>Average Temperature</th><th>Minimum Temperature</th><th>Maximum Temperature</th></tr>");
-                for (TemperatureData temperatureData : temperatureDataList) {
-                    temperatureDataHTML.append("<tr>");
-                    temperatureDataHTML.append("<td>").append(temperatureData.getYear()).append("</td>");
-                    temperatureDataHTML.append("<td>").append(temperatureData.getAverageTemperature()).append("</td>");
-                    temperatureDataHTML.append("<td>").append(temperatureData.getMinimumTemperature()).append("</td>");
-                    temperatureDataHTML.append("<td>").append(temperatureData.getMaximumTemperature()).append("</td>");
-                    temperatureDataHTML.append("</tr>");
-                }
-                temperatureDataHTML.append("</table>");
-            } else {
-                temperatureDataHTML.append("<p>No temperature data available for the selected year and view.</p>");
-            }
-
-            html = html.replace("{TEMPERATURE_DATA}", temperatureDataHTML.toString());
-        } else {
-            html = html.replace("{TEMPERATURE_DATA}", ""); // Empty placeholder if no temperature data is retrieved
+            // Replace placeholder with actual temperature data HTML
+            html = html.replace("{TEMPERATURE_DATA}", temperatureDataHtml.toString());
         }
-
-        context.html(html);
+    } else {
+        // Replace placeholder with empty string if no temperature data available
+        html = html.replace("{TEMPERATURE_DATA}", "");
     }
 
-    private String generateCountryOptions() {
-        // Retrieve the country data from the database or any other source
-        List<String> countries = jdbcConnection.getCountries();
+    // Handle population data retrieval
+    if (context.method().equalsIgnoreCase("POST")) {
+        String populationYear = context.formParam("population-year");
+        String selectedCountry = context.formParam("selected-country-population");
 
-        StringBuilder options = new StringBuilder();
-        options.append("<option value=''>Choose Country</option>"); // Add a "Choose Country" option
-        for (String country : countries) {
-            options.append("<option value='").append(country).append("'>").append(country).append("</option>");
-        }
+        if (populationYear != null && !populationYear.isEmpty()) {
+            int selectedYear = Integer.parseInt(populationYear);
+            List<PopulationData> populationDataList = jdbcConnection.getPopulationData(selectedYear, selectedCountry);
 
-        return options.toString();
-    }
-
-    public List<TemperatureData> getTemperatureData(int year, boolean byCountry) {
-        List<TemperatureData> temperatureDataList = new ArrayList<>();
-
-        try (Connection connection = DriverManager.getConnection(DATABASE)) {
-            String query;
-            if (byCountry) {
-                query = "SELECT * FROM Country WHERE Year = ?";
-            } else {
-                query = "SELECT * FROM World WHERE Year = ?";
-            }
-            PreparedStatement preparedStatement = connection.prepareStatement(query);
-
-            preparedStatement.setInt(1, year);
-
-            ResultSet results = preparedStatement.executeQuery();
-
-            while (results.next()) {
-                int fetchedYear = results.getInt("Year");
-                double averageTemperature = results.getDouble("Average_Temperature");
-                double minimumTemperature = results.getDouble("Minimum_Temperature");
-                double maximumTemperature = results.getDouble("Maximum_Temperature");
-                double landOceanAvgTemperature = results.getDouble("Landoceanavgtemp");
-                double landOceanMinTemperature = results.getDouble("Landoceanmintemp");
-                double landOceanMaxTemperature = results.getDouble("Landoceanmaxtemp");
-
-                // Create TemperatureData object and add it to the list
-                TemperatureData temperatureData = new TemperatureData(fetchedYear, averageTemperature, minimumTemperature,
-                        maximumTemperature, landOceanAvgTemperature, landOceanMinTemperature, landOceanMaxTemperature);
-
-                temperatureDataList.add(temperatureData);
+            // Generate HTML for population data
+            StringBuilder populationDataHtml = new StringBuilder();
+            for (PopulationData populationData : populationDataList) {
+                populationDataHtml.append("<p>").append(populationData.toString()).append("</p>");
             }
 
-        } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            // Replace placeholder with actual population data HTML
+            html = html.replace("{POPULATION_DATA}", populationDataHtml.toString());
         }
-
-        return temperatureDataList;
+    } else {
+        // Replace placeholder with empty string if no population data available
+        html = html.replace("{POPULATION_DATA}", "");
     }
+
+    // Retrieve countries from the database and populate the dropdown options
+    List<String> countries = jdbcConnection.getCountries();
+    StringBuilder countryOptions = new StringBuilder();
+    for (String country : countries) {
+        countryOptions.append("<option value='").append(country).append("'>").append(country).append("</option>");
+    }
+    html = html.replace("{COUNTRY_OPTIONS}", countryOptions.toString());
+
+    html += "</div>"; // Close content div
+    html += "</body>";
+    html += "</html>";
+
+    context.html(html);
+}
+
 }

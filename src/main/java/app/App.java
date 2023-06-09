@@ -53,7 +53,7 @@ public class App {
         // Add / uncomment POST commands for any pages that need web form POSTS
         // app.post("/", new PageIndex());
         // app.post("/learning.html", new LearningAndAwareness());
-        // app.post("/pageST2A.html", new PageST2A());
+         app.post("/pageST2A.html", new PageST2A());
         // app.post("/pageST2B.html", new PageST2B(jdbcConnection));
         // app.post("/pageST3A.html", new PageST3A());
         // app.post("/pageST3B.html", new PageST3B());

@@ -1,31 +1,22 @@
 package app;
+
 public class PopulationData {
-    private String countryName;
-    private String countryCode;
+    private String Name;
     private int year;
     private int population;
 
-    public PopulationData(String countryName, String countryCode, int year, int population) {
-        this.countryName = countryName;
-        this.countryCode = countryCode;
+    public PopulationData(int year, String countryName, int population) {
+        this.Name = countryName;
         this.year = year;
         this.population = population;
     }
 
     public String getCountryName() {
-        return countryName;
+        return Name;
     }
 
     public void setCountryName(String countryName) {
-        this.countryName = countryName;
-    }
-
-    public String getCountryCode() {
-        return countryCode;
-    }
-
-    public void setCountryCode(String countryCode) {
-        this.countryCode = countryCode;
+        this.Name = countryName;
     }
 
     public int getYear() {
@@ -47,8 +38,7 @@ public class PopulationData {
     @Override
     public String toString() {
         return "PopulationData{" +
-                "countryName='" + countryName + '\'' +
-                ", countryCode='" + countryCode + '\'' +
+                "countryName='" + Name + '\'' +
                 ", year=" + year +
                 ", population=" + population +
                 '}';

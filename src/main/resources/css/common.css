@@ -1,36 +1,47 @@
-/* External CSS style file */
-
 * {
    box-sizing: border-box;
-}
-
-body {
+ }
+ 
+ body {
    font-family: Arial;
    padding: 10px;
    background: #f1f1f1;
-}
-
-/* Header (div) formatting */
-.header {
+ }
+ body {
+   background-image: url('/bkd.png');
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center;
+ }
+ 
+ /* Header (div) formatting */
+ .header {
    padding: 10px;
    text-align: center;
-   background-color: #cccccc;
-   color: #000000;
-}
-
-.header h1 {
+   background-color: #333;
+   color: #fff;
+ }
+ 
+ 
+ .header h1 {
    font-size: 50px;
-}
-
-
-/* Make the logo have a rounded edge */
-img.top-image {
-   vertical-align: middle;
-}
-
-/* CSS Layout from W3Schools: https://www.w3schools.com/css/css_templates.asp */
-/* Style the top navigation bar */
-.topnav {
+   text-align: center;
+      
+    }
+ 
+ 
+ /* Make the logo have a rounded edge */
+ .centered-image {
+   display: block;
+   margin-left: auto;
+   margin-right: auto;
+   width: 70%; /* Adjust the width of the image */
+   max-width: 500px; /* Set a maximum width for the image */
+   border-radius: 8px; /* Add rounded corners */
+ }
+ 
+ /* Style the top navigation bar */
+ .topnav {
    overflow: hidden;
    background-color: #333;
  }
@@ -59,6 +70,25 @@ img.top-image {
  
  /* Style the footer */
  .footer {
-   background-color: #cccccc;
+   background-color: #000000; /* Set the background color to black */
+   color: #ffffff; /* Set the text color to white */
    padding: 10px;
  }
+ 
+ /* Additional styles */
+ .content h1,
+ .content p {
+   text-align: center;
+   /* Center align the h1 and p elements */
+ }
+ 
+ .content p {
+   font-weight: bold;
+   /* Make the p element bold */
+   font-size: 18px;
+   /* Increase the font size of paragraphs */
+ }
+ 
+ /* Center align the "Climate Change Awareness" heading */
+
+ 
