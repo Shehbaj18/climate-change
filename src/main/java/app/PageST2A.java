@@ -1,11 +1,7 @@
 package app;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
+
 import java.util.List;
+import java.util.ArrayList;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
@@ -67,13 +63,17 @@ public class PageST2A implements Handler {
                 <label for='temperature-view-world'>World</label>
                 <br><br>
                 <label for='selected-country'>Select Country:</label>
-                <input type='text' id='selected-country' name='selected-country' placeholder='Country'>
+                <select id='selected-country' name='selected-country'>
+                    <!-- Populate dropdown options with countries from the database -->
+                    {COUNTRY_OPTIONS}
+                </select>
                 <br><br>
                 <button type='submit'>Get Data</button>
             </form>
             <br><br>
             <div id='temperature-data-container'>
-                
+                <!-- Display the retrieved temperature data here -->
+                {TEMPERATURE_DATA}
             </div>
         </div>
         <br><br>

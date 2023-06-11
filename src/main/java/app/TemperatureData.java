@@ -50,7 +50,7 @@ public class TemperatureData {
 
     @Override
     public String toString() {
-        return "TemperatureData{" +
+        return "{" +
                 "year=" + year +
                 ", averageTemperature=" + averageTemperature +
                 ", minimumTemperature=" + minimumTemperature +

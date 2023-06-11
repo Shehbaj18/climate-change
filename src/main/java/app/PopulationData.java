@@ -37,10 +37,10 @@ public class PopulationData {
 
     @Override
     public String toString() {
-        return "PopulationData{" +
+        return "(" +
                 "countryName='" + Name + '\'' +
                 ", year=" + year +
                 ", population=" + population +
-                '}';
+                ')';
     }
 }

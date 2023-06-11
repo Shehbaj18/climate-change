@@ -54,7 +54,7 @@ public class App {
         // app.post("/", new PageIndex());
         // app.post("/learning.html", new LearningAndAwareness());
          app.post("/pageST2A.html", new PageST2A());
-        // app.post("/pageST2B.html", new PageST2B(jdbcConnection));
+        app.post("/page2B.html", new PageST2B());
         // app.post("/pageST3A.html", new PageST3A());
         // app.post("/pageST3B.html", new PageST3B());
     }

@@ -11,6 +11,7 @@ import java.util.List;
 
 public class JDBCConnection {
     public static final String DATABASE = "jdbc:sqlite:Database/climate.db";
+    public List<String> getStatesByCountry;
 
     public JDBCConnection() {
         System.out.println("Created JDBC Connection Object");
@@ -63,7 +64,8 @@ public class JDBCConnection {
                 stmt = connection.prepareStatement(worldQuery);
                 stmt.setInt(1, selectedYear);
             }
-
+            
+            System.out.println(stmt);
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -129,6 +131,114 @@ public class JDBCConnection {
     
             return countries;
         }
+
+        public List<TemperatureData> getTemperatureDataByCountry(int selectedYear, String selectedCountry) {
+            return null;
+        }
     
+
+
+    public List<StateCountry> getStateCountryDataByCountryAndState(int startYear, int endYear, String selectedState) {
+    List<StateCountry> stateCountryDataList = new ArrayList<>();
+
+    try (Connection connection = DriverManager.getConnection(DATABASE)) {
+        String query = "SELECT Year, AVG(Average_Temperature) AS Average_Temperature, MIN(Minimum_Temperature) AS Minimum_Temperature, MAX(Maximum_Temperature) AS Maximum_Temperature, Country FROM state_temp WHERE State = ? AND Year >= ? AND Year <= ? GROUP BY Year, Country";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setString(1, selectedState);
+        stmt.setInt(2, startYear);
+        stmt.setInt(3, endYear);
+
+        ResultSet rs = stmt.executeQuery();
+
+        while (rs.next()) {
+            int year = rs.getInt("Year");
+            double averageTemperature = rs.getDouble("Average_Temperature");
+            double minimumTemperature = rs.getDouble("Minimum_Temperature");
+            double maximumTemperature = rs.getDouble("Maximum_Temperature");
+            String country = rs.getString("Country");
+
+            StateCountry stateCountry = new StateCountry(year, averageTemperature, minimumTemperature, maximumTemperature, selectedState, country);
+            stateCountryDataList.add(stateCountry);
+        }
+    } catch (SQLException e) {
+        System.err.println(e.getMessage());
     }
-    
+
+    return stateCountryDataList;
+}
+
+
+    public List<String> getStates() {
+    List<String> states = new ArrayList<>();
+
+    try (Connection connection = DriverManager.getConnection(DATABASE)) {
+        String query = "SELECT DISTINCT State FROM state_temp";
+        PreparedStatement statement = connection.prepareStatement(query);
+        ResultSet resultSet = statement.executeQuery();
+
+        while (resultSet.next()) {
+            String state = resultSet.getString("State");
+            states.add(state);
+        }
+    } catch (SQLException e) {
+        System.err.println(e.getMessage());
+    }
+
+    return states;
+}
+
+public List<CityData> getCityDataByCity(String selectedCity, int startYear, int endYear) {
+    List<CityData> cityDataList = new ArrayList<>();
+
+    try (Connection connection = DriverManager.getConnection(DATABASE)) {
+        String query = "SELECT Average_Temperature, Minimum_Temperature, Maximum_Temperature, Country " +
+                "FROM city_temp " +
+                "WHERE City = ? AND Year >= ? AND Year <= ? ";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setString(1, selectedCity);
+        stmt.setInt(2, startYear);
+        stmt.setInt(3, endYear);
+
+        ResultSet rs = stmt.executeQuery();
+
+        while (rs.next()) {
+            double averageTemperature = rs.getDouble("Average_Temperature");
+            double minimumTemperature = rs.getDouble("Minimum_Temperature");
+            double maximumTemperature = rs.getDouble("Maximum_Temperature");
+            String country = rs.getString("Country");
+
+            CityData cityData = new CityData(selectedCity, averageTemperature, minimumTemperature, maximumTemperature, country);
+            cityData.setStartYear(startYear);
+            cityData.setEndYear(endYear);
+            cityDataList.add(cityData);
+        }
+    } catch (SQLException e) {
+        System.err.println(e.getMessage());
+    }
+
+    return cityDataList;
+}
+
+
+
+
+  public List<String> getCities() {
+    List<String> cities = new ArrayList<>();
+
+    try (Connection connection = DriverManager.getConnection(DATABASE)) {
+        String query = "SELECT DISTINCT City FROM city_temp";
+        PreparedStatement statement = connection.prepareStatement(query);
+        ResultSet resultSet = statement.executeQuery();
+
+        while (resultSet.next()) {
+            String city = resultSet.getString("City");
+            cities.add(city);
+            System.out.println("Retrieved city: " + city);
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return cities;
+}
+}
