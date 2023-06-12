@@ -1,21 +1,16 @@
-* {
-  box-sizing: border-box;
-}
-
 body {
-  font-family: Arial, sans-serif;
+  font-family: Arial;
   padding: 10px;
   background: #f1f1f1;
 }
-
 body {
-  background-image: url('/fkjbe.png');
+  background-image: url('/bkd.png');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
 }
 
-/* Header formatting */
+/* Header (div) formatting */
 .header {
   padding: 10px;
   text-align: center;
@@ -23,9 +18,22 @@ body {
   color: #fff;
 }
 
+
 .header h1 {
-  font-size: 36px;
-  margin: 0;
+  font-size: 50px;
+  text-align: center;
+     
+   }
+
+
+/* Make the logo have a rounded edge */
+.centered-image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 70%; /* Adjust the width of the image */
+  max-width: 500px; /* Set a maximum width for the image */
+  border-radius: 8px; /* Add rounded corners */
 }
 
 /* Style the top navigation bar */
@@ -47,69 +55,35 @@ body {
 /* Change color on hover */
 .topnav a:hover {
   background-color: #ddd;
-  color: #000;
+  color: black;
 }
 
 /* Style the content */
 .content {
-  background-color: #fff;
-  padding: 20px;
-  margin-top: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
+  background-color: #ddd;
+  padding: 10px;
 }
 
 /* Style the footer */
 .footer {
-  background-color: #333;
+  background-color: #000000; /* Set the background color to black */
+  color: #ffffff; /* Set the text color to white */
   padding: 10px;
+}
+
+/* Additional styles */
+.content h1,
+.content p {
   text-align: center;
-  color: #fff;
+  /* Center align the h1 and p elements */
 }
 
-/* Additional styles for specific elements */
-h1 {
-  font-size: 24px;
-  margin-bottom: 20px;
+.content p {
+  font-weight: bold;
+  /* Make the p element bold */
+  font-size: 18px;
+  /* Increase the font size of paragraphs */
 }
 
-.container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-height: 500px;
-  overflow: hidden;
-}
+/* Center align the "Climate Change Awareness" heading */
 
-.image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-  background-color: rgba(0, 0, 0, 0.7); 
-}
-
-
-.overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgb(0, 0, 0);
-  background: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  width: 100%;
-  transition: .5s ease;
-  opacity: 0;
-  font-size: 30px;
-  padding: 20px;
-  text-align: center;
-}
-
-.container:hover .overlay {
-  opacity: 1;
-}

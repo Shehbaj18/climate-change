@@ -41,8 +41,7 @@ public class App {
         app.get("/", new PageIndex());
         app.get("/mission.html", new PageMission());
         app.get("/Learning.html", new LearningAndAwareness());
-        app.get("/advice.html", new PageAdvice());
-        app.get("/advocacy.html", new pageAdvocacy());
+      app.get("/Target.html", new Target());
         app.get("/page2A.html", new PageST2A());
         app.get("/page2B.html", new PageST2B()); // Provide the JDBCConnection instance
         app.get("/pageST3A.html", new PageST3A());

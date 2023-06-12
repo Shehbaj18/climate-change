@@ -42,10 +42,8 @@ public class LearningAndAwareness implements Handler {
         html = html + """
             <div class='topnav'>
             <a href='/'>Homepage</a>
-            <a href='mission.html'>Climate action hub</a>
-            <a href='advice.html'>Advice for individual</a>
-            <a href='advocacy.html'>Climate Change Advocacy</a>
-           
+            <a href='mission.html'>Our Mission</a>
+            
             
             
             </div>
@@ -73,7 +71,7 @@ public class LearningAndAwareness implements Handler {
             <p>Climate change is a complex issue with far-reaching implications. 
             Mainly Climate change refers to long-term shifts in weather patterns and temperatures on Earth due to human activities, primarily the emission of greenhouse gases. The burning of fossil fuels, deforestation, and industrial processes have significantly increased the concentration 
             of greenhouse gases in the atmosphere, trapping heat and causing the planet to warm.This warming leads to a wide range of impacts, including rising sea levels, melting ice caps, more frequent and intense heatwaves, changes in precipitation patterns, and shifts in ecosystems.</p>
-
+          
             <h3>The Science of Climate Change</h3>
             <p>Understanding the causes of climate change involves grasping the concept of the greenhouse effect. 
             Certain gases, such as carbon dioxide (CO2), methane (CH4), and nitrous oxide (N2O), act as a "blanket" in the atmosphere, allowing sunlight to pass through but trapping heat radiating from the Earth's surface. 

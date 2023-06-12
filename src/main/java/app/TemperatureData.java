@@ -1,7 +1,8 @@
 package app;
 
 public class TemperatureData {
-    private int year;
+    private int startYear;
+    private int endYear;
     private double averageTemperature;
     private double minimumTemperature;
     private double maximumTemperature;
@@ -9,19 +10,28 @@ public class TemperatureData {
     public TemperatureData() {
     }
 
-    public TemperatureData(int selectedYear, double averageTemperature, double minimumTemperature, double maximumTemperature) {
-        this.year = selectedYear;
+    public TemperatureData(int startYear, int endYear, double averageTemperature, double minimumTemperature, double maximumTemperature) {
+        this.startYear = startYear;
+        this.endYear = endYear;
         this.averageTemperature = averageTemperature;
         this.minimumTemperature = minimumTemperature;
         this.maximumTemperature = maximumTemperature;
     }
 
-    public int getYear() {
-        return year;
+    public int getStartYear() {
+        return startYear;
     }
 
-    public void setYear(int year) {
-        this.year = year;
+    public void setStartYear(int startYear) {
+        this.startYear = startYear;
+    }
+
+    public int getEndYear() {
+        return endYear;
+    }
+
+    public void setEndYear(int endYear) {
+        this.endYear = endYear;
     }
 
     public double getAverageTemperature() {
@@ -51,7 +61,8 @@ public class TemperatureData {
     @Override
     public String toString() {
         return "{" +
-                "year=" + year +
+                "startYear=" + startYear +
+                ", endYear=" + endYear +
                 ", averageTemperature=" + averageTemperature +
                 ", minimumTemperature=" + minimumTemperature +
                 ", maximumTemperature=" + maximumTemperature +

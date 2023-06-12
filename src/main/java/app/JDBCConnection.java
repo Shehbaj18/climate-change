@@ -48,68 +48,72 @@ public class JDBCConnection {
         return students;
     }
 
-    public List<TemperatureData> getTemperatureData(int selectedYear, String selectedView, String selectedCountry) {
-        List<TemperatureData> temperatureDataList = new ArrayList<>();
+   public List<TemperatureData> getTemperatureData(int startYear, int endYear, String selectedView, String selectedCountry) {
+    List<TemperatureData> temperatureDataList = new ArrayList<>();
 
-        try (Connection connection = DriverManager.getConnection(DATABASE)) {
-            PreparedStatement stmt;
+    try (Connection connection = DriverManager.getConnection(DATABASE)) {
+        PreparedStatement stmt;
 
-            if (selectedView.equals("country")) {
-                String countryQuery = "SELECT * FROM country_temp WHERE Year = ? AND Country = ?";
-                stmt = connection.prepareStatement(countryQuery);
-                stmt.setInt(1, selectedYear);
-                stmt.setString(2, selectedCountry);
-            } else {
-                String worldQuery = "SELECT * FROM world WHERE Year = ?";
-                stmt = connection.prepareStatement(worldQuery);
-                stmt.setInt(1, selectedYear);
-            }
-            
-            System.out.println(stmt);
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                double averageTemperature = rs.getDouble("Average_Temperature");
-                double minimumTemperature = rs.getDouble("Minimum_Temperature");
-                double maximumTemperature = rs.getDouble("Maximum_Temperature");
-
-                TemperatureData temperatureData = new TemperatureData(selectedYear, averageTemperature, minimumTemperature, maximumTemperature);
-                temperatureDataList.add(temperatureData);
-            }
-        } catch (SQLException e) {
-            System.err.println(e.getMessage());
+        if (selectedView.equals("country")) {
+            String countryQuery = "SELECT * FROM country_temp WHERE Year >= ? AND Year <= ? AND Country = ?";
+            stmt = connection.prepareStatement(countryQuery);
+            stmt.setInt(1, startYear);
+            stmt.setInt(2, endYear);
+            stmt.setString(3, selectedCountry);
+        } else {
+            String worldQuery = "SELECT * FROM world WHERE Year >= ? AND Year <= ?";
+            stmt = connection.prepareStatement(worldQuery);
+            stmt.setInt(1, startYear);
+            stmt.setInt(2, endYear);
         }
+        
+        System.out.println(stmt);
+        ResultSet rs = stmt.executeQuery();
 
-        return temperatureDataList;
-    }
-    
+        while (rs.next()) {
+            int year = rs.getInt("Year");
+            double averageTemperature = rs.getDouble("Average_Temperature");
+            double minimumTemperature = rs.getDouble("Minimum_Temperature");
+            double maximumTemperature = rs.getDouble("Maximum_Temperature");
 
-    public List<PopulationData> getPopulationData(int selectedYear, String selectedCountry) {
-        List<PopulationData> populationDataList = new ArrayList<>();
-
-        try (Connection connection = DriverManager.getConnection(DATABASE)) {
-            String query = "SELECT * FROM population_global WHERE Country_Name = ? AND Year = ?";
-            PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setString(1, selectedCountry);
-            stmt.setInt(2, selectedYear);
-
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                int population = rs.getInt("Population");
-                // Retrieve other columns as needed
-
-                PopulationData populationData = new PopulationData(selectedYear, selectedCountry, population);
-                populationDataList.add(populationData);
-            }
-        } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            TemperatureData temperatureData = new TemperatureData(year, year, averageTemperature, minimumTemperature, maximumTemperature);
+            temperatureDataList.add(temperatureData);
         }
-
-        return populationDataList;
+    } catch (SQLException e) {
+        System.err.println(e.getMessage());
     }
 
-   
+    return temperatureDataList;
+}
+
+
+    public List<PopulationData> getPopulationData(int startYear, int endYear, String selectedCountry) {
+    List<PopulationData> populationDataList = new ArrayList<>();
+
+    try (Connection connection = DriverManager.getConnection(DATABASE)) {
+        String query = "SELECT * FROM population_global WHERE Country_Name = ? AND Year >= ? AND Year <= ?";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setString(1, selectedCountry);
+        stmt.setInt(2, startYear);
+        stmt.setInt(3, endYear);
+
+        ResultSet rs = stmt.executeQuery();
+
+        while (rs.next()) {
+            int year = rs.getInt("Year");
+            int population = rs.getInt("Population");
+            // Retrieve other columns as needed
+
+            PopulationData populationData = new PopulationData(year, population, selectedCountry, population);
+            populationDataList.add(populationData);
+        }
+    } catch (SQLException e) {
+        System.err.println(e.getMessage());
+    }
+
+    return populationDataList;
+}
+
     
 
     

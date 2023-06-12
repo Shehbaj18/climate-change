@@ -1,30 +1,40 @@
 package app;
 
 public class PopulationData {
-    private String Name;
-    private int year;
+    private String countryName;
+    private int startYear;
+    private int endYear;
     private int population;
 
-    public PopulationData(int year, String countryName, int population) {
-        this.Name = countryName;
-        this.year = year;
+    public PopulationData(int startYear, int endYear, String countryName, int population) {
+        this.startYear = startYear;
+        this.endYear = endYear;
+        this.countryName = countryName;
         this.population = population;
     }
 
     public String getCountryName() {
-        return Name;
+        return countryName;
     }
 
     public void setCountryName(String countryName) {
-        this.Name = countryName;
+        this.countryName = countryName;
     }
 
-    public int getYear() {
-        return year;
+    public int getStartYear() {
+        return startYear;
     }
 
-    public void setYear(int year) {
-        this.year = year;
+    public void setStartYear(int startYear) {
+        this.startYear = startYear;
+    }
+
+    public int getEndYear() {
+        return endYear;
+    }
+
+    public void setEndYear(int endYear) {
+        this.endYear = endYear;
     }
 
     public int getPopulation() {
@@ -38,8 +48,9 @@ public class PopulationData {
     @Override
     public String toString() {
         return "(" +
-                "countryName='" + Name + '\'' +
-                ", year=" + year +
+                "startYear=" + startYear +
+                ", endYear=" + endYear +
+                ", countryName='" + countryName + '\'' +
                 ", population=" + population +
                 ')';
     }
