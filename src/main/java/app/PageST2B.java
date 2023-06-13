@@ -66,7 +66,7 @@ public class PageST2B implements Handler {
                 <br><br>
                 <div id='State-data-container'>
                     <!-- Display the retrieved temperature data here -->
-                    {STATE_DATA}
+                   
                 </div>
             </div>
             <br><br>
