@@ -41,7 +41,7 @@ public class PageIndex implements Handler {
         
         // Add the image container with overlay
         html += "<div class='container'>";
-        html += "<img src='index.png' alt='Avatar' class='image'>";
+        html += "<img src='jkjk.png' alt='Avatar' class='image'>";
         html += "<div class='overlay'>Unleash Your Eco-Passion: Explore Climate's Gateway to Sustainability.</div>";
         html += "</div>";
 
