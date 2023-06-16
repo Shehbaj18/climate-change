@@ -199,10 +199,11 @@ public List<CityData> getCityDataByCity(String selectedCity, int startYear, int 
                 "FROM city_temp " +
                 "WHERE City = ? AND Year >= ? AND Year <= ? ";
         PreparedStatement stmt = connection.prepareStatement(query);
+        
         stmt.setString(1, selectedCity);
         stmt.setInt(2, startYear);
         stmt.setInt(3, endYear);
-
+        System.out.println(stmt);
         ResultSet rs = stmt.executeQuery();
 
         while (rs.next()) {
@@ -237,7 +238,7 @@ public List<CityData> getCityDataByCity(String selectedCity, int startYear, int 
         while (resultSet.next()) {
             String city = resultSet.getString("City");
             cities.add(city);
-            System.out.println("Retrieved city: " + city);
+            //System.out.println("Retrieved city: " + city);
         }
     } catch (SQLException e) {
         e.printStackTrace();
@@ -245,4 +246,7 @@ public List<CityData> getCityDataByCity(String selectedCity, int startYear, int 
 
     return cities;
 }
+
 }
+
+
