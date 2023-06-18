@@ -108,7 +108,7 @@ public class LearningAndAwareness implements Handler {
         """;
         html = html + """
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr23)</p>
+                <p>Climate voice (Apr23)</p>
             </div>
         """;
 

@@ -93,8 +93,7 @@ public class PageST2A implements Handler {
 
 
 
-
-    html += """
+  html += """
     <div id='population-data'>
         <h3>Population Data</h3>
         <form action='/pageST2A.html' method='post'>
@@ -128,8 +127,8 @@ public class PageST2A implements Handler {
     </div>
 """;
 
-    // Handle form submission
- if (context.method().equalsIgnoreCase("POST")) {
+
+if (context.method().equalsIgnoreCase("POST")) {
     String startYearStr = context.formParam("temperature-start-year");
     String endYearStr = context.formParam("temperature-end-year");
     String temperatureView = context.formParam("temperature-view");
@@ -154,41 +153,35 @@ public class PageST2A implements Handler {
     }
 }
 
-
   // Handle population data retrieval
-// Handle form submission
 if (context.method().equalsIgnoreCase("POST")) {
-    String startYearPopulationStr = context.formParam("population-start-year");
-    String endYearPopulationStr = context.formParam("population-end-year");
-    String selectedCountryPopulation = context.formParam("selected-country-population");
+    String populationStartYear = context.formParam("population-start-year");
+    String populationEndYear = context.formParam("population-end-year");
+    String selectedCountry = context.formParam("selected-country-population");
 
-    if (startYearPopulationStr != null && !startYearPopulationStr.isEmpty() && endYearPopulationStr != null && !endYearPopulationStr.isEmpty()) {
-        try {
-            int startYearPopulation = Integer.parseInt(startYearPopulationStr);
-            int endYearPopulation = Integer.parseInt(endYearPopulationStr);
+    if (populationStartYear != null && !populationStartYear.isEmpty()
+            && populationEndYear != null && !populationEndYear.isEmpty()) {
+        int startYear = Integer.parseInt(populationStartYear);
+        int endYear = Integer.parseInt(populationEndYear);
+        List<PopulationData> populationDataList = jdbcConnection.getPopulationData(startYear, endYear, selectedCountry);
 
-            // Validate start year and end year here
-
-            // If input is valid, proceed with retrieving population data
-            // Otherwise, show error message to the user
-        } catch (NumberFormatException e) {
-            // Handle invalid input
-            html = html.replace("{POPULATION_ERROR}", "Invalid input. Please enter valid years.");
+        // Generate HTML for population data
+        StringBuilder populationDataHtml = new StringBuilder();
+        for (PopulationData populationData : populationDataList) {
+            populationDataHtml.append("<p>").append(populationData.toString()).append("</p>");
         }
-    } else {
-        // Handle missing input
-        html = html.replace("{POPULATION_ERROR}", "Missing input. Please enter start year and end year.");
+
+        // Replace placeholder with actual population data HTML
+        html = html.replace("{POPULATION_DATA}", populationDataHtml.toString());
     }
 } else {
-    // Clear error message if form is not submitted
-    html = html.replace("{POPULATION_ERROR}", "");
+    // Replace placeholder with empty string if no population data available
+    html = html.replace("{POPULATION_DATA}", "");
 }
 
 
-
     // Retrieve countries from the database and populate the dropdown options
-// Retrieve countries from the database and populate the dropdown options
-List<String> countries = jdbcConnection.getCountries();
+   List<String> countries = jdbcConnection.getCountries();
 Collections.sort(countries); // Sort the countries alphabetically
 StringBuilder countryOptions = new StringBuilder();
 for (String country : countries) {

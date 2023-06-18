@@ -24,7 +24,7 @@ public class PageST2B implements Handler {
         String html = "<html>";
 
         html += "<head>" +
-                "<title>Global Data Explorer</title>" +
+                "<title>State and City Data Explorer</title>" +
                 "<link rel='stylesheet' type='text/css' href='ST2B.css' />" +
                 "</head>";
 
@@ -43,7 +43,7 @@ public class PageST2B implements Handler {
 
         html += """
             <div class='header'>
-                <h1>Global Data Explorer</h1>
+                <h1>state and city data explorer.</h1>
             </div>
         """;
 
@@ -75,6 +75,7 @@ public class PageST2B implements Handler {
             <!-- Display error message here -->
         </div>
     </div>
+    <li>State Data available from 1960 to 2013.</li>
     <br><br>
 """;
 
@@ -135,32 +136,7 @@ if (context.method().equalsIgnoreCase("POST")) {
     html = html.replace("{STATE_ERROR}", "");
 }
 
-html += """
-    <div id='City-data'>
-        <h3>City Data</h3>
-        <form action='/page2B.html' method='post'>
-            <label for='startYearCity'>Select start year:</label>
-            <input type='text' id='startYearCity' name='startYearCity' placeholder='YYYY' required pattern='[0-9]{4}'>
-            <br><br>
-            <label for='endYearCity'>Select end year:</label>
-            <input type='text' id='endYearCity' name='endYearCity' placeholder='YYYY'required pattern='[0-9]{4}'>>
-            <br><br>
-            <label for='selected_city'>Select a city:</label>
-            <select id='selected_city' name='selected_city'>
-                <!-- Populate dropdown options with cities from the database -->
-                {CITY_OPTIONS}
-            </select>
-            <br><br>
-            <button type='submit'>Get City Data</button>
-        </form>
-        <br><br>
-        <div id='City-data-container'>
-            <!-- Display the retrieved temperature data here -->
-           
-        </div>
-    </div>
-    <br><br>
-""";
+
 
 
 html += """
@@ -189,6 +165,7 @@ html += """
             <!-- Display error message here -->
         </div>
     </div>
+     <li>State Data available from 1960 to 2013.</li>
     <br><br>
 """;
 
@@ -257,7 +234,7 @@ html += "</form>";
         html += "</div>"; // Close content div
 
         html += "<div class='footer'>";
-        html += "<p>Global Data Explorer - Climate Action Hub</p>";
+        html += "<p>Climate Voice</p>";
         html += "</div>";
 
         html += "</body>";
