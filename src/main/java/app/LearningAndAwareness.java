@@ -43,9 +43,9 @@ public class LearningAndAwareness implements Handler {
             <div class='topnav'>
             <a href='/'>Homepage</a>
             <a href='mission.html'>Our Mission</a>
-            
-            
-            
+            <a href='Target.html'> Website Target</a>
+            <a href='pageST3A.html'>Temperature Data</a>
+            <a href='pageST3B.html'>Climate Data Similarity Explorer</a>
             </div>
         """;
         
@@ -108,7 +108,7 @@ public class LearningAndAwareness implements Handler {
         """;
         html = html + """
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr23)</p>
+                <p>Climate voice (Apr23)</p>
             </div>
         """;
 

@@ -44,18 +44,22 @@ public class App {
       app.get("/Target.html", new Target());
         app.get("/page2A.html", new PageST2A());
         app.get("/page2B.html", new PageST2B()); // Provide the JDBCConnection instance
+        app.get("/page3A.html", new PageST3A());
+        app.get("/page3B.html", new PageST3B());
         app.get("/pageST3A.html", new PageST3A());
         app.get("/pageST3B.html", new PageST3B());
     
         // Add other routes here if needed
     
         // Add / uncomment POST commands for any pages that need web form POSTS
-        // app.post("/", new PageIndex());
-        // app.post("/learning.html", new LearningAndAwareness());
-         app.post("/pageST2A.html", new PageST2A());
+         app.post("/", new PageIndex());
+        app.post("/learning.html", new LearningAndAwareness());
+        app.post("/pageST2A.html", new PageST2A());
         app.post("/page2B.html", new PageST2B());
-        // app.post("/pageST3A.html", new PageST3A());
-        // app.post("/pageST3B.html", new PageST3B());
+        app.post("/page3A.html", new PageST3A());
+        app.post("/page3B.html", new PageST3B());
+        app.post("/pageST3A.html", new PageST3A());
+        app.post("/pageST3B.html", new PageST3B());
     }
 }
     

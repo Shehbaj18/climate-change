@@ -2,6 +2,7 @@ package app;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
@@ -19,11 +20,11 @@ public class PageST2A implements Handler {
 
     @Override
     public void handle(Context context) throws Exception {
-        System.out.println("Hello");
+        
         String html = "<html>";
 
         html += "<head>" +
-                "<title>Global Data Explorer</title>" +
+                "<title>State and City Data Explorer</title>" +
                 "<link rel='stylesheet' type='text/css' href='st2a.css' />" +
                 "</head>";
 
@@ -34,9 +35,9 @@ public class PageST2A implements Handler {
             <a href='/'>Homepage</a>
             <a href='mission.html'>Climate Action Hub</a>
             <a href='page2A.html'>Global Data Explorer</a>
-            <a href='page2B.html'>Temperature Variations Explorer</a>
-            <a href='page3A.html'>Sub Task 3.A</a>
-            <a href='page3B.html'>Sub Task 3.B</a>
+            <a href='page2B.html'>State and City Data Explorer</a>
+            <a href='pageST3A.html'>Temperature Data</a>
+            <a href='pageST3B.html'>Climate Data Similarity Explorer</a>
             </div>
         """;
 
@@ -92,16 +93,15 @@ public class PageST2A implements Handler {
 
 
 
-
-    html += """
+  html += """
     <div id='population-data'>
         <h3>Population Data</h3>
         <form action='/pageST2A.html' method='post'>
             <label for='population-start-year'>Select Start Year:</label>
-            <input type='text' id='population-start-year' name='population-start-year' placeholder='YYYY'>
+            <input type='text' id='population-start-year' name='population-start-year' placeholder='YYYY' required pattern='[0-9]{4}'>
             <br><br>
             <label for='population-end-year'>Select End Year:</label>
-            <input type='text' id='population-end-year' name='population-end-year' placeholder='YYYY'>
+            <input type='text' id='population-end-year' name='population-end-year' placeholder='YYYY' required pattern='[0-9]{4}'>
             <br><br>
             <label for='selected-country-population'>Select Country:</label>
             <select id='selected-country-population' name='selected-country-population'>
@@ -116,6 +116,7 @@ public class PageST2A implements Handler {
             <!-- Display the retrieved population data here -->
             {POPULATION_DATA}
         </div>
+        <div id='population-error' style='color: red;'></div>
     </div>
     <br><br>
     <div id='data-availability-population'>
@@ -127,8 +128,7 @@ public class PageST2A implements Handler {
 """;
 
 
-    // Handle form submission
- if (context.method().equalsIgnoreCase("POST")) {
+if (context.method().equalsIgnoreCase("POST")) {
     String startYearStr = context.formParam("temperature-start-year");
     String endYearStr = context.formParam("temperature-end-year");
     String temperatureView = context.formParam("temperature-view");
@@ -152,7 +152,6 @@ public class PageST2A implements Handler {
         html = html.replace("{TEMPERATURE_DATA}", "");
     }
 }
-
 
   // Handle population data retrieval
 if (context.method().equalsIgnoreCase("POST")) {
@@ -182,12 +181,14 @@ if (context.method().equalsIgnoreCase("POST")) {
 
 
     // Retrieve countries from the database and populate the dropdown options
-    List<String> countries = jdbcConnection.getCountries();
-    StringBuilder countryOptions = new StringBuilder();
-    for (String country : countries) {
-        countryOptions.append("<option value='").append(country).append("'>").append(country).append("</option>");
-    }
-    html = html.replace("{COUNTRY_OPTIONS}", countryOptions.toString());
+   List<String> countries = jdbcConnection.getCountries();
+Collections.sort(countries); // Sort the countries alphabetically
+StringBuilder countryOptions = new StringBuilder();
+for (String country : countries) {
+    countryOptions.append("<option value='").append(country).append("'>").append(country).append("</option>");
+}
+html = html.replace("{COUNTRY_OPTIONS}", countryOptions.toString());
+
 
     html += "</div>"; // Close content div
     html += "</body>";

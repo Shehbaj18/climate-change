@@ -63,8 +63,12 @@ public class Target implements Handler {
         html = html + """
            
 
+   
     <h2>Persona 1 - Sarah Zayn</h2>
     <p> Sarah Zayn: "I need accessible educational materials and interactive content to enhance my understanding of climate change." </p>
+     <img src='sarah.png' alt='Sarah Zayn image' style='float: right;'>
+
+
     <h3>Description:</h3>
     <p>
         Sarah Zayn is looking for interactive climate change education resources and materials that are accessible.
@@ -95,12 +99,18 @@ public class Target implements Handler {
         <li>Overwhelmed by complex information: Due to the quantity of technical and scientific terminology, Sarah may find it difficult to understand the complexity of climate change. She would better understand the concepts if there were clearer explanations and engaging content.</li>
         <li>Lack of ability to apply knowledge in practical ways: Sarah could find it challenging to comprehend how she can individually combat climate change. This pain point would be relieved by suggestions and advice that were realistic and applicable to her daily life.</li>
     </ul>
+    
 
+
+  <p> Image reference 
+  https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.bigstockphoto.com%2Fimage-198167599%2Fstock-photo-girl-young-student-teenage-girl-college-student-high-school-student-isolated&psig=AOvVaw3rF4Tkor4MKVAReHSwpjM6&ust=1687138617448000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCICzuKDXy_8CFQAAAAAdAAAAABAE</p>;
  
     <h2>Persona 2 - Mike Reigns</h2>
     <p>
         Mike Reigns: "I want to compare temperature trends and identify regions that have experienced significant changes."
     </p>
+     <img src='mike.png' alt='Mike Reigns image' style='float: right;'>
+
     <h3>Description:</h3>
     <p>
         Mike Reigns, an analytical data analyst, is looking for comparisons of temperature trends.
@@ -130,12 +140,15 @@ public class Target implements Handler {
         <li>Complexity of data analysis: Handling sizable datasets and comprehending statistical methods are required while analyzing temperature patterns. Mike might run into difficulties managing and analyzing the data to get reliable findings.</li>
         <li>Reliability of the data source: Finding and relying on trustworthy sources of temperature information can be difficult. To make sure the data he utilizes for his research is reliable and accurate, Mike may need to search through several sources.</li>
     </ul>
-
+      <p> Image reference
+      https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.alamy.com%2Fstock-photo%2Fbearded-man-50s.html&psig=AOvVaw2poZ0CEoi3yQrYEfpLNkgc&ust=1687139030740000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCNjbteXYy_8CFQAAAAAdAAAAABAQ</p>;
   
     <h2>Persona 3 - Emma Mac</h2>
     <p>
         Emma Mac: "I want to study historical eras with similar climatic conditions and population dynamics for research purposes."
     </p>
+     <img src='emma.png' alt='emma image' style='float: right;'>
+
     <h3>Description:</h3>
     <p>
         Emma Mac, a historian specializing in climate history, is looking to study historical eras with comparable climatic conditions and population dynamics for her research.
@@ -163,11 +176,13 @@ public class Target implements Handler {
         <li>Limited access to comparable historical data: Emma may have trouble locating trustworthy and complete data sets for historical periods with comparable climate conditions and population dynamics. The lack of readily available data can impede her research's advancement.</li>
         <li>Analyzing and interpreting historical data can be a challenging undertaking that calls for careful evaluation of numerous elements and potential confounding variables. Emma might struggle to make sense of the complex data and develop conclusions that are useful.</li>
     </ul>
+    <p> image reference 
+    https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.discovermagazine.com%2Fthe-sciences%2Fmeet-10-women-in-science-who-changed-the-world&psig=AOvVaw0Nwes7mhz9EurDeL0-wCOz&ust=1687139214459000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCNCghL3Zy_8CFQAAAAAdAAAAABAF</P>;
 """;
 
  html = html + """
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr23)</p>
+                <p> Climate voice(Apr23)</p>
             </div>
         """;
 
@@ -181,10 +196,3 @@ public class Target implements Handler {
         context.html(html);
     }
 }
-
-        
-                
-            
-
-
-                

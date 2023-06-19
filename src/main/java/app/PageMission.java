@@ -71,7 +71,7 @@ public class PageMission implements Handler {
         html = html + """
             </div>
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr23)</p>
+                <p>Climate voice (Apr23)</p>
             </div>
         """;
 
@@ -80,4 +80,3 @@ public class PageMission implements Handler {
         context.html(html);
     }
 }
-
