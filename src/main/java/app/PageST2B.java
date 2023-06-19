@@ -75,7 +75,7 @@ public class PageST2B implements Handler {
             <!-- Display error message here -->
         </div>
     </div>
-    <li>State Data available from 1960 to 2013.</li>
+    <li>State Data available from 1750 to 2013.</li>
     <br><br>
 """;
 
@@ -165,7 +165,7 @@ html += """
             <!-- Display error message here -->
         </div>
     </div>
-     <li>State Data available from 1960 to 2013.</li>
+     <li>City Data available from 1750 to 2013.</li>
     <br><br>
 """;
 
